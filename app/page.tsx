@@ -50,12 +50,12 @@ export default function Home() {
         <div className="hero-copy reveal">
           <p className="eyebrow"><span>✿</span> ด้วยความรัก จากธรรมชาติ</p>
           <h1>
-            อ่อนโยนกับคุณ
-            <span>และโลกใบนี้</span>
+            เลือกอย่างใส่ใจ
+            <span>เพื่อให้คุณใช้ได้อย่างสบายใจ</span>
           </h1>
           <p className="hero-intro">
-            เราเลือกสิ่งที่ปลอดภัยและเป็นธรรมชาติให้ทุกผลิตภัณฑ์
-            เหมือนกับสิ่งที่เลือกให้คนในครอบครัวใช้
+            ทุกผลิตภัณฑ์เริ่มจากการเลือกส่วนผสมที่ปลอดภัย
+            เป็นธรรมชาติ และเหมาะกับการใช้ในทุกวัน
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#products">
