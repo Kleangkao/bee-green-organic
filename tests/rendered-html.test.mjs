@@ -32,6 +32,7 @@ test("renders the Bee Green Organic home page", async () => {
   assert.match(html, /Bee Green Organic \| ด้วยความรัก จากธรรมชาติ/);
   assert.match(html, /ครีมมะพร้าว/);
   assert.match(html, /ผลิตภัณฑ์เพิ่มเติมกำลังเตรียมข้อมูล/);
+  assert.doesNotMatch(html, /คุณแม่|ของน้ำ|น้ำทำ Bee Green/);
   assert.match(html, /bee-green-products\.jpg/);
   assert.match(html, /og\.png/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);

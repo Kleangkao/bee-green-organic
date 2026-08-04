@@ -170,32 +170,44 @@ h2 {
   background:
     radial-gradient(circle at 12% 72%, rgba(245, 237, 189, 0.66), transparent 26%),
     linear-gradient(135deg, #fbf8ed 0%, #f7f5e8 58%, #edf5e8 100%);
+  background-size: 150% 150%;
   overflow: hidden;
+  animation: canvas-flow 12s ease-in-out infinite alternate;
 }
 
 .organic-shape {
   position: absolute;
   border-radius: 46% 54% 63% 37% / 44% 39% 61% 56%;
-  filter: blur(2px);
+  filter: blur(1px);
   pointer-events: none;
+  will-change: transform, border-radius;
 }
 
 .shape-one {
-  width: 400px;
-  height: 340px;
-  right: -130px;
-  top: -90px;
-  background: rgba(203, 233, 229, 0.64);
-  animation: breathe 16s ease-in-out infinite alternate;
+  width: 460px;
+  height: 390px;
+  right: -120px;
+  top: -70px;
+  background: rgba(187, 226, 220, 0.68);
+  animation: drift-wide 9s ease-in-out infinite alternate;
 }
 
 .shape-two {
-  width: 260px;
-  height: 230px;
-  left: -100px;
-  bottom: -50px;
-  background: rgba(243, 217, 207, 0.48);
-  animation: breathe 19s ease-in-out -4s infinite alternate-reverse;
+  width: 300px;
+  height: 260px;
+  left: -95px;
+  bottom: 30px;
+  background: rgba(243, 211, 199, 0.54);
+  animation: drift-wide 11s ease-in-out -3s infinite alternate-reverse;
+}
+
+.shape-three {
+  width: 190px;
+  height: 170px;
+  right: 35%;
+  bottom: -75px;
+  background: rgba(245, 237, 189, 0.72);
+  animation: drift-small 7s ease-in-out -1s infinite alternate;
 }
 
 .hero-copy {
@@ -993,6 +1005,32 @@ footer > p:not(.copyright) {
   100% { transform: translate3d(14px, -12px, 0) rotate(-4deg) scale(0.96); }
 }
 
+@keyframes canvas-flow {
+  0% { background-position: 0% 25%; }
+  50% { background-position: 45% 70%; }
+  100% { background-position: 100% 35%; }
+}
+
+@keyframes drift-wide {
+  0% {
+    transform: translate3d(-18px, -8px, 0) rotate(-4deg) scale(0.96);
+    border-radius: 46% 54% 63% 37% / 44% 39% 61% 56%;
+  }
+  50% {
+    transform: translate3d(52px, 34px, 0) rotate(8deg) scale(1.08);
+    border-radius: 62% 38% 45% 55% / 38% 62% 38% 62%;
+  }
+  100% {
+    transform: translate3d(-4px, 72px, 0) rotate(-7deg) scale(1.01);
+    border-radius: 38% 62% 57% 43% / 61% 42% 58% 39%;
+  }
+}
+
+@keyframes drift-small {
+  0% { transform: translate3d(-20px, 0, 0) rotate(0deg) scale(0.92); }
+  100% { transform: translate3d(58px, -46px, 0) rotate(18deg) scale(1.12); }
+}
+
 @keyframes float {
   0%, 100% { transform: translateY(0) rotate(-2deg); }
   50% { transform: translateY(-12px) rotate(2deg); }
@@ -1213,5 +1251,21 @@ footer > p:not(.copyright) {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .hero {
+    animation: canvas-flow 12s ease-in-out infinite alternate !important;
+  }
+
+  .shape-one {
+    animation: drift-wide 9s ease-in-out infinite alternate !important;
+  }
+
+  .shape-two {
+    animation: drift-wide 11s ease-in-out -3s infinite alternate-reverse !important;
+  }
+
+  .shape-three {
+    animation: drift-small 7s ease-in-out -1s infinite alternate !important;
   }
 }

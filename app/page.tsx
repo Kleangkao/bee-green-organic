@@ -30,7 +30,7 @@ export default function Home() {
 
       <nav className="site-nav" aria-label="เมนูหลัก">
         <a className="brand-mark" href="#top" aria-label="Bee Green Organic หน้าแรก">
-          <Image src="/bee-green-logo.jpg" alt="" width={52} height={52} priority />
+          <Image src="/bee-green-logo.jpg" alt="" width={52} height={52} priority unoptimized />
           <span>
             <strong>BEE GREEN</strong>
             <small>ORGANIC</small>
@@ -46,6 +46,7 @@ export default function Home() {
       <section className="hero" id="top">
         <div className="organic-shape shape-one" aria-hidden="true" />
         <div className="organic-shape shape-two" aria-hidden="true" />
+        <div className="organic-shape shape-three" aria-hidden="true" />
         <div className="hero-copy reveal">
           <p className="eyebrow"><span>✿</span> ด้วยความรัก จากธรรมชาติ</p>
           <h1>
@@ -76,6 +77,7 @@ export default function Home() {
               fill
               sizes="(max-width: 900px) 92vw, 48vw"
               priority
+              unoptimized
             />
           </div>
           <div className="floating-seal" aria-label="ผลิตภัณฑ์จากธรรมชาติ">
@@ -114,6 +116,7 @@ export default function Home() {
               alt="ครีมมะพร้าวหน้านุ่ม Coconut Hydrating Facial Moisturizer"
               fill
               sizes="(max-width: 800px) 92vw, 50vw"
+              unoptimized
             />
           </div>
           <span className="soft-sticker">หน้านุ่ม<br />ม้ากกก</span>
@@ -153,6 +156,7 @@ export default function Home() {
             alt="ผลิตภัณฑ์ Bee Green Organic ทั้งคอลเลกชัน"
             fill
             sizes="92vw"
+            unoptimized
           />
           <div className="photo-caption"><span>✿</span> ผลิตภัณฑ์เพิ่มเติมกำลังเตรียมข้อมูล</div>
         </div>
@@ -171,19 +175,19 @@ export default function Home() {
 
       <section className="story-section" id="story" aria-labelledby="story-heading">
         <div className="story-mark" aria-hidden="true">
-          <Image src="/bee-green-logo.jpg" alt="" width={210} height={210} />
+          <Image src="/bee-green-logo.jpg" alt="" width={210} height={210} unoptimized />
         </div>
         <div className="story-copy">
           <p className="eyebrow">จุดเริ่มต้นของ Bee Green</p>
-          <h2 id="story-heading">เริ่มจากความรัก<br />ที่อยากส่งต่อ</h2>
+          <h2 id="story-heading">เริ่มจากความใส่ใจ<br />ที่อยากส่งต่อ</h2>
           <p>
-            Bee Green เริ่มจากความรักของน้ำที่มีต่อคุณแม่
-            และความตั้งใจที่อยากทำสิ่งดี ๆ ให้กับโลก
-            น้ำจึงเลือกส่วนผสมของทุกผลิตภัณฑ์อย่างพิถีพิถัน
+            Bee Green เริ่มจากความตั้งใจที่อยากให้คนใกล้ตัวได้ใช้สิ่งดี ๆ
+            ก่อนจะเติบโตเป็นความใส่ใจที่อยากส่งต่อให้กับทุกคน
+            เราจึงเลือกส่วนผสมของทุกผลิตภัณฑ์อย่างพิถีพิถัน
             ให้ปลอดภัยและเป็นธรรมชาติมากที่สุดเท่าที่จะทำได้
           </p>
           <blockquote>
-            “น้ำทำ Bee Green ให้ทุกคน<br />เหมือนกับที่ทำให้ครอบครัวของน้ำใช้”
+            “เราทำ Bee Green ให้ทุกคน<br />ด้วยความใส่ใจแบบเดียวกับที่เลือกให้คนใกล้ตัวใช้”
           </blockquote>
         </div>
         <div className="story-decoration" aria-hidden="true">
@@ -203,7 +207,7 @@ export default function Home() {
 
       <footer>
         <a className="footer-brand" href="#top">
-          <Image src="/bee-green-logo.jpg" alt="Bee Green Organic" width={68} height={68} />
+          <Image src="/bee-green-logo.jpg" alt="Bee Green Organic" width={68} height={68} unoptimized />
         </a>
         <p>ผลิตภัณฑ์ที่เลือกด้วยความรัก เพื่อคุณและโลกใบนี้</p>
         <p className="copyright">© 2026 BEE GREEN ORGANIC</p>
