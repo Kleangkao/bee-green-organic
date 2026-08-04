@@ -164,9 +164,9 @@ h2 {
   min-height: 800px;
   padding: 150px max(24px, calc((100vw - 1180px) / 2)) 90px;
   display: grid;
-  grid-template-columns: 0.86fr 1.14fr;
+  grid-template-columns: 1.16fr 0.84fr;
   align-items: center;
-  gap: 70px;
+  gap: 40px;
   background:
     radial-gradient(circle at 12% 72%, rgba(245, 237, 189, 0.66), transparent 26%),
     linear-gradient(135deg, #fbf8ed 0%, #f7f5e8 58%, #edf5e8 100%);
@@ -213,7 +213,7 @@ h2 {
 .hero-copy {
   position: relative;
   z-index: 2;
-  max-width: 520px;
+  max-width: 700px;
 }
 
 .eyebrow {
@@ -234,13 +234,17 @@ h2 {
 .hero h1 {
   margin-bottom: 30px;
   color: var(--deep);
-  font-size: clamp(3.5rem, 6vw, 6.4rem);
+  font-size: clamp(3.6rem, 4.7vw, 5rem);
+  letter-spacing: -0.055em;
+  white-space: nowrap;
 }
 
 .hero h1 span {
   display: block;
+  margin-top: 0.14em;
   color: var(--forest);
-  font-size: 0.82em;
+  font-size: 0.66em;
+  white-space: nowrap;
 }
 
 .hero-intro {
@@ -425,11 +429,50 @@ h2 {
 
 .promise-section,
 .collection-section {
+  position: relative;
   padding: 120px max(24px, calc((100vw - 1180px) / 2));
+  overflow: hidden;
+  isolation: isolate;
 }
 
 .promise-section {
   background: var(--paper);
+}
+
+.promise-section::before,
+.promise-section::after,
+.collection-section::before,
+.collection-section::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  border-radius: 46% 54% 63% 37% / 44% 39% 61% 56%;
+  pointer-events: none;
+  will-change: transform, border-radius;
+}
+
+.promise-section::before {
+  width: 330px;
+  height: 280px;
+  right: -130px;
+  top: 40px;
+  background: rgba(203, 233, 229, 0.34);
+  animation: ambient-drift 13s ease-in-out infinite alternate;
+}
+
+.promise-section::after {
+  width: 260px;
+  height: 230px;
+  left: -120px;
+  bottom: -60px;
+  background: rgba(243, 217, 207, 0.3);
+  animation: ambient-drift-reverse 16s ease-in-out -4s infinite alternate;
+}
+
+.promise-section > *,
+.collection-section > * {
+  position: relative;
+  z-index: 1;
 }
 
 .section-heading {
@@ -466,8 +509,9 @@ h2 {
   min-height: 330px;
   padding: 34px;
   display: grid;
-  grid-template-rows: 1fr minmax(3.2rem, auto) minmax(3.7rem, auto);
-  align-items: end;
+  grid-template-rows: minmax(3.2rem, auto) minmax(3.7rem, auto);
+  align-content: center;
+  justify-items: center;
   overflow: hidden;
   border-radius: 160px 160px 22px 22px;
   transition: transform 0.35s ease;
@@ -513,11 +557,13 @@ h2 {
   min-height: 3.2rem;
   display: flex;
   align-items: flex-end;
+  justify-content: center;
   color: var(--deep);
   font-family: var(--font-serif-thai), Georgia, serif;
   font-size: 1.7rem;
   font-weight: 600;
   line-height: 1.35;
+  text-align: center;
 }
 
 .promise-card p {
@@ -527,13 +573,16 @@ h2 {
   color: rgba(37, 67, 51, 0.76);
   font-size: 0.9rem;
   line-height: 1.8;
+  text-align: center;
 }
 
 .featured-product {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-height: 760px;
   background: var(--aqua);
+  overflow: hidden;
 }
 
 .product-visual {
@@ -559,13 +608,13 @@ h2 {
 .product-visual::before {
   left: -42px;
   top: -40px;
-  transform: rotate(-18deg);
+  animation: petal-drift 12s ease-in-out infinite alternate;
 }
 
 .product-visual::after {
   right: -24px;
   bottom: -58px;
-  transform: rotate(16deg);
+  animation: petal-drift 15s ease-in-out -5s infinite alternate-reverse;
 }
 
 .product-image-wrap {
@@ -607,10 +656,30 @@ h2 {
 }
 
 .product-copy {
+  position: relative;
   padding: 100px max(48px, calc((100vw - 1180px) / 2)) 100px 8%;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  overflow: hidden;
+}
+
+.product-copy::before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 240px;
+  right: -110px;
+  bottom: -65px;
+  background: rgba(255, 253, 247, 0.28);
+  border-radius: 55% 45% 38% 62% / 48% 58% 42% 52%;
+  pointer-events: none;
+  animation: ambient-drift 14s ease-in-out infinite alternate;
+}
+
+.product-copy > * {
+  position: relative;
+  z-index: 1;
 }
 
 .product-copy h2 {
@@ -667,6 +736,24 @@ h2 {
 
 .collection-section {
   background: var(--paper);
+}
+
+.collection-section::before {
+  width: 360px;
+  height: 320px;
+  right: -150px;
+  top: 26%;
+  background: rgba(245, 237, 189, 0.34);
+  animation: ambient-drift-reverse 17s ease-in-out infinite alternate;
+}
+
+.collection-section::after {
+  width: 240px;
+  height: 215px;
+  left: -85px;
+  bottom: 8%;
+  background: rgba(203, 233, 229, 0.32);
+  animation: ambient-drift 12s ease-in-out -2s infinite alternate;
 }
 
 .collection-intro {
@@ -864,6 +951,7 @@ h2 {
   bottom: -260px;
   border: 2px dashed rgba(255, 255, 255, 0.16);
   border-radius: 50%;
+  animation: ambient-drift 18s ease-in-out infinite alternate;
 }
 
 .story-mark {
@@ -922,7 +1010,7 @@ h2 {
   color: rgba(255, 255, 255, 0.05);
   font-size: 11rem;
   letter-spacing: -0.3em;
-  transform: rotate(16deg);
+  animation: petal-cloud 16s ease-in-out infinite alternate;
 }
 
 .contact-section {
@@ -931,6 +1019,8 @@ h2 {
     radial-gradient(circle at 10% 15%, rgba(203, 233, 229, 0.85), transparent 25%),
     radial-gradient(circle at 92% 80%, rgba(243, 217, 207, 0.65), transparent 24%),
     var(--cream);
+  background-size: 150% 150%;
+  animation: section-flow 14s ease-in-out infinite alternate;
 }
 
 .contact-inner {
@@ -960,7 +1050,7 @@ h2 {
   bottom: -60px;
   color: rgba(127, 182, 75, 0.16);
   font-size: 12rem;
-  transform: rotate(15deg);
+  animation: petal-drift 13s ease-in-out infinite alternate;
 }
 
 .coming-soon-button {
@@ -1038,6 +1128,37 @@ footer > p:not(.copyright) {
   100% { transform: translate3d(58px, -46px, 0) rotate(18deg) scale(1.12); }
 }
 
+@keyframes ambient-drift {
+  0% {
+    transform: translate3d(-18px, -12px, 0) rotate(-5deg) scale(0.96);
+    border-radius: 46% 54% 63% 37% / 44% 39% 61% 56%;
+  }
+  100% {
+    transform: translate3d(58px, 42px, 0) rotate(9deg) scale(1.08);
+    border-radius: 62% 38% 45% 55% / 38% 62% 38% 62%;
+  }
+}
+
+@keyframes ambient-drift-reverse {
+  0% { transform: translate3d(40px, -16px, 0) rotate(8deg) scale(1.06); }
+  100% { transform: translate3d(-42px, 38px, 0) rotate(-8deg) scale(0.94); }
+}
+
+@keyframes petal-drift {
+  0% { transform: translate3d(-8px, 0, 0) rotate(-18deg); }
+  100% { transform: translate3d(28px, -24px, 0) rotate(18deg); }
+}
+
+@keyframes petal-cloud {
+  0% { transform: translate3d(0, 0, 0) rotate(12deg); }
+  100% { transform: translate3d(-38px, 26px, 0) rotate(22deg); }
+}
+
+@keyframes section-flow {
+  0% { background-position: 0% 20%; }
+  100% { background-position: 100% 75%; }
+}
+
 @keyframes float {
   0%, 100% { transform: translateY(0) rotate(-2deg); }
   50% { transform: translateY(-12px) rotate(2deg); }
@@ -1057,8 +1178,12 @@ footer > p:not(.copyright) {
   .hero {
     min-height: auto;
     padding-top: 138px;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 34px;
+  }
+
+  .hero-copy {
+    max-width: 700px;
   }
 
   .floating-seal {
@@ -1125,7 +1250,11 @@ footer > p:not(.copyright) {
   }
 
   .hero h1 {
-    font-size: clamp(3.2rem, 16vw, 5rem);
+    font-size: clamp(3.1rem, 15vw, 4.2rem);
+  }
+
+  .hero h1 span {
+    font-size: clamp(1.5rem, 7vw, 2rem);
   }
 
   .hero-note {
@@ -1163,7 +1292,7 @@ footer > p:not(.copyright) {
 
   .promise-card {
     min-height: 280px;
-    grid-template-rows: 1fr auto auto;
+    grid-template-rows: auto auto;
   }
 
   .promise-card h3,
@@ -1280,5 +1409,31 @@ footer > p:not(.copyright) {
 
   .shape-three {
     animation: drift-small 7s ease-in-out -1s infinite alternate !important;
+  }
+
+  .promise-section::before,
+  .collection-section::after,
+  .product-copy::before,
+  .story-section::before {
+    animation: ambient-drift 14s ease-in-out infinite alternate !important;
+  }
+
+  .promise-section::after,
+  .collection-section::before {
+    animation: ambient-drift-reverse 16s ease-in-out infinite alternate !important;
+  }
+
+  .product-visual::before,
+  .product-visual::after,
+  .contact-flower {
+    animation: petal-drift 14s ease-in-out infinite alternate !important;
+  }
+
+  .story-decoration {
+    animation: petal-cloud 16s ease-in-out infinite alternate !important;
+  }
+
+  .contact-section {
+    animation: section-flow 14s ease-in-out infinite alternate !important;
   }
 }
